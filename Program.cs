@@ -23,7 +23,10 @@ if (mode is "bug")
 }
 else
 {
-	// The same values set on a Popup
+	// A view without a Padding or Margin gets the defaults of a popup (15 and 30)
+	areAllResultsAsDescribed &= await Check("ContentView without Padding and Margin", new ContentView { Content = new Label() }, new Size(130, 50), 30);
+
+	// The same values as in the bug, set on a Popup
 	areAllResultsAsDescribed &= await Check("Popup with Padding=10", new Popup { Padding = 10, Content = new Label() }, new Size(120, 40), 30);
 	areAllResultsAsDescribed &= await Check("Popup with Margin=40", new Popup { Margin = 40, Content = new Label() }, new Size(130, 50), 40);
 }
@@ -31,7 +34,7 @@ else
 Console.WriteLine((mode, areAllResultsAsDescribed) switch
 {
 	("bug", true) => "BUG REPRODUCED: the Padding and the Margin of the view are applied twice.",
-	("control", true) => "CONTROL OK: the Padding and the Margin of the Popup are applied once.",
+	("control", true) => "CONTROL OK: the defaults, and the Padding and the Margin of a Popup, are applied once.",
 	_ => "UNEXPECTED RESULT"
 });
 
