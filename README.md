@@ -2,6 +2,8 @@
 
 When `ShowPopup` gets a view that isn't a `Popup`, CommunityToolkit.Maui copies the view's `Padding` and `Margin` to the `Popup` it creates. The view keeps its own values, so each one counts twice.
 
+Issue: https://github.com/CommunityToolkit/Maui/issues/3615
+
 The first XAML example in the [docs](https://learn.microsoft.com/dotnet/communitytoolkit/maui/views/popup#building-a-popup-in-xaml) is such a view: a `ContentView` with `Padding="10"`.
 
 Versions: CommunityToolkit.Maui 18.0.0, .NET MAUI 11.0.20, .NET SDK 11.
